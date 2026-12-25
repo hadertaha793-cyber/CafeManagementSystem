@@ -1,48 +1,104 @@
-# Café Management System
+Café Management System
 
-Projet individuel réalisé par **Taha Hader**.  
-C'est une API REST (Spring Boot / Kotlin) pour gérer un café : catégories, boissons, commandes et lignes de commande.
+Présentation du projet
 
-## Ce qui a été fait
-- Définition du modèle et des entités JPA avec leurs relations
-- Mise en place du projet Spring Boot (Kotlin + Gradle)
-- Configuration de la base de données H2 en mode fichier
-- Création des repositories (`JpaRepository`), des services CRUD et des contrôleurs REST
-- Calcul automatique du prix total des lignes de commande et des commandes
+Ce projet consiste à développer une API REST pour la gestion d'un café.
 
-## Lancer le projet
-1. Ouvrir le dossier `CafeManagementSystem` dans **Android Studio** (File > Open).
-2. Sélectionner le JDK intégré (version 17+) et laisser Gradle se synchroniser.
-3. Lancer `CafeManagementApplication.kt` (ou exécuter `./gradlew bootRun` / `gradlew.bat bootRun` depuis le terminal).
+L'application permet de gérer les catégories, les boissons et les commandes. Elle permet également de gérer les lignes de chaque commande.
 
-Une fois démarrée, l'API est accessible sur `http://localhost:8080`.
+Le projet a été réalisé avec Kotlin et Spring Boot dans le cadre d'un mini-projet.
 
-## Base de données (H2)
-La console H2 est disponible sur `http://localhost:8080/h2-console` :
-- **JDBC URL :** `jdbc:h2:file:./data/cafedb`
-- **User :** `sa`
-- **Password :** *(vide)*
+Technologies utilisées
 
-## Structure des données
-- **Categorie** 1_N **Boisson**
-- **Commande** 1_N **LigneCommande**
-- **Boisson** 1_N **LigneCommande**
+- Kotlin
+- Spring Boot
+- Spring Data JPA
+- Gradle
+- Base de données H2
+- Postman
+- IntelliJ IDEA
 
-Notes rapides :
-- `prixTotal` sur une ligne de commande est calculé automatiquement (`quantité * prix de la boisson`).
-- `nombreClient` est géré comme un entier supérieur à 0, conformément à l'énoncé.
+Organisation du projet
 
-## Endpoints principaux
-- **CRUD complet :**
-  - `/api/categories`
-  - `/api/boissons`
-  - `/api/commandes`
-  - `/api/lignes-commandes`
-- **Filtres et calculs :**
-  - `GET /api/categories/{id}/boissons`
-  - `GET /api/commandes/{id}/lignes`
-  - `GET /api/commandes/{id}/total`
+Le projet est organisé en plusieurs parties :
 
-## Tester avec Postman
-La collection se trouve dans `postman/CafeManagementSystem.postman_collection.json`.  
-Il suffit de l'importer, vérifier que `baseUrl` pointe bien vers `http://localhos
+- Entity : contient les classes qui représentent les données du projet.
+- Repository : permet de communiquer avec la base de données grâce à JpaRepository.
+- Service : contient les traitements et les règles de gestion.
+- Controller : reçoit les requêtes HTTP et retourne les réponses.
+
+Les entités
+
+Le projet contient quatre entités principales :
+
+- "Categorie"
+- "Boisson"
+- "Commande"
+- "LigneCommande"
+
+Relations entre les entités
+
+- Une catégorie peut contenir plusieurs boissons.
+- Une commande peut contenir plusieurs lignes de commande.
+- Une boisson peut apparaître dans plusieurs lignes de commande.
+
+Fonctionnalités
+
+L'API permet de réaliser les opérations suivantes :
+
+- Ajouter, afficher, modifier et supprimer une catégorie.
+- Ajouter, afficher, modifier et supprimer une boisson.
+- Gérer les commandes.
+- Gérer les lignes de commande.
+- Calculer le prix total d'une ligne de commande.
+- Calculer le montant total d'une commande.
+
+Installation et lancement
+
+1. Télécharger ou cloner le projet depuis GitHub.
+2. Ouvrir le dossier du projet dans IntelliJ IDEA.
+3. Attendre la synchronisation de Gradle.
+4. Vérifier que le JDK 17 est configuré.
+5. Lancer la classe "CafeManagementApplication.kt".
+
+Il est également possible de lancer le projet depuis le terminal avec :
+
+./gradlew bootRun
+
+Sous Windows :
+
+gradlew.bat bootRun
+
+L'application démarre sur :
+
+"http://localhost:8080"
+
+Base de données
+
+Le projet utilise H2 comme base de données.
+
+La console H2 est accessible à l'adresse :
+
+"http://localhost:8080/h2-console"
+
+Informations de connexion :
+
+- JDBC URL : "jdbc:h2:file:./data/cafedb"
+- User : "sa"
+- Password : laisser vide
+
+Tester l'API avec Postman
+
+Une collection Postman est disponible dans le dossier "postman".
+
+Fichier :
+
+"CafeManagementSystem.postman_collection.json"
+
+Il suffit d'importer cette collection dans Postman pour tester les différentes requêtes de l'API.
+
+Auteur
+
+Taha Hader
+
+Projet réalisé dans le cadre de la formation NTIC – Développement mobile.
