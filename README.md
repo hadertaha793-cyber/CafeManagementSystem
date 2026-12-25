@@ -24,9 +24,9 @@ La console H2 est disponible sur `http://localhost:8080/h2-console` :
 - **Password :** *(vide)*
 
 ## Structure des données
-- **Categorie** 1 — N **Boisson**
-- **Commande** 1 — N **LigneCommande**
-- **Boisson** 1 — N **LigneCommande**
+- **Categorie** 1_N **Boisson**
+- **Commande** 1_N **LigneCommande**
+- **Boisson** 1_N **LigneCommande**
 
 Notes rapides :
 - `prixTotal` sur une ligne de commande est calculé automatiquement (`quantité * prix de la boisson`).
