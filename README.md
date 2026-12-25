@@ -56,7 +56,7 @@ L'API permet de réaliser les opérations suivantes :
 Installation et lancement
 
 1. Télécharger ou cloner le projet depuis GitHub.
-2. Ouvrir le dossier du projet dans IntelliJ IDEA.
+2. Ouvrir le dossier du projet dans Android Studio.
 3. Attendre la synchronisation de Gradle.
 4. Vérifier que le JDK 17 est configuré.
 5. Lancer la classe "CafeManagementApplication.kt".
