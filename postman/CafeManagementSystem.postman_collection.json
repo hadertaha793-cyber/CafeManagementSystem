@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Cafe Management System - CRUD",
-    "description": "Lancer les requêtes dans l’ordre. Les identifiants créés sont enregistrés automatiquement dans les variables de collection.",
+    "name": "Cafe Management System - CRUD essentiel",
+    "description": "17 requêtes : CRUD des quatre entités et calcul du total. Lancer dans l’ordre.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -65,14 +65,6 @@
       }
     },
     {
-      "name": "03 Lire catégorie",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/categories/{{categoryId}}"
-      }
-    },
-    {
       "name": "04 Modifier catégorie",
       "request": {
         "method": "PUT",
@@ -124,22 +116,6 @@
         "method": "GET",
         "header": [],
         "url": "{{baseUrl}}/api/boissons"
-      }
-    },
-    {
-      "name": "07 Lire boisson",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/boissons/{{boissonId}}"
-      }
-    },
-    {
-      "name": "08 Boissons par catégorie",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/categories/{{categoryId}}/boissons"
       }
     },
     {
@@ -197,14 +173,6 @@
       }
     },
     {
-      "name": "12 Lire commande",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/commandes/{{commandeId}}"
-      }
-    },
-    {
       "name": "13 Modifier statut commande",
       "request": {
         "method": "PUT",
@@ -256,14 +224,6 @@
         "method": "GET",
         "header": [],
         "url": "{{baseUrl}}/api/commandes/{{commandeId}}/lignes"
-      }
-    },
-    {
-      "name": "16 Lire ligne",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/lignes-commandes/{{ligneId}}"
       }
     },
     {
