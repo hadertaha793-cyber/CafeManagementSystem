@@ -16,7 +16,7 @@ Technologies utilisées
 - Gradle
 - Base de données H2
 - Postman
-- IntelliJ IDEA
+
 
 Organisation du projet
 
@@ -95,10 +95,8 @@ Fichier :
 
 "CafeManagementSystem.postman_collection.json"
 
-Il suffit d'importer cette collection dans Postman pour tester les différentes requêtes de l'API.
-
-Auteur
+Il suffit d'importer cette collection dans Postman pour tester les différentes requêtes de l'API
 
 Taha Hader
 
-Projet réalisé dans le cadre de la formation NTIC – Développement mobile.
+
