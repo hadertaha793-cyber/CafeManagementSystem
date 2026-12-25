@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "Cafe Management System - CRUD",
+    "description": "Lancer les requêtes dans l’ordre. Les identifiants créés sont enregistrés automatiquement dans les variables de collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "categoryId",
+      "value": "1"
+    },
+    {
+      "key": "boissonId",
+      "value": "1"
+    },
+    {
+      "key": "commandeId",
+      "value": "1"
+    },
+    {
+      "key": "ligneId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Créer catégorie",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Café Espresso\",\n  \"description\": \"Cafés chauds\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.id !== undefined) pm.collectionVariables.set(\"categoryId\", data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Lister catégories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "03 Lire catégorie",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+      }
+    },
+    {
+      "name": "04 Modifier catégorie",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Cafés\",\n  \"description\": \"Boissons chaudes à base de café\"\n}"
+        }
+      }
+    },
+    {
+      "name": "05 Créer boisson",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/boissons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Espresso\",\n  \"description\": \"Café court\",\n  \"prix\": 15.0,\n  \"categorie\": {\n    \"id\": \"{{categoryId}}\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.id !== undefined) pm.collectionVariables.set(\"boissonId\", data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Lister boissons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/boissons"
+      }
+    },
+    {
+      "name": "07 Lire boisson",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/boissons/{{boissonId}}"
+      }
+    },
+    {
+      "name": "08 Boissons par catégorie",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}/boissons"
+      }
+    },
+    {
+      "name": "09 Modifier boisson",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/boissons/{{boissonId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Espresso double\",\n  \"description\": \"Café court\",\n  \"prix\": 18.0,\n  \"categorie\": {\n    \"id\": \"{{categoryId}}\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "10 Créer commande",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/commandes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombreClient\": 2,\n  \"statut\": \"EN_ATTENTE\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.id !== undefined) pm.collectionVariables.set(\"commandeId\", data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Lister commandes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/commandes"
+      }
+    },
+    {
+      "name": "12 Lire commande",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/commandes/{{commandeId}}"
+      }
+    },
+    {
+      "name": "13 Modifier statut commande",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/commandes/{{commandeId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombreClient\": 2,\n  \"statut\": \"EN_PREPARATION\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14 Ajouter ligne commande",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/lignes-commandes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantite\": 2,\n  \"commande\": {\n    \"id\": \"{{commandeId}}\"\n  },\n  \"boisson\": {\n    \"id\": \"{{boissonId}}\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.id !== undefined) pm.collectionVariables.set(\"ligneId\", data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Lister lignes commande",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/commandes/{{commandeId}}/lignes"
+      }
+    },
+    {
+      "name": "16 Lire ligne",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/lignes-commandes/{{ligneId}}"
+      }
+    },
+    {
+      "name": "17 Modifier quantité ligne",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/lignes-commandes/{{ligneId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantite\": 3,\n  \"commande\": {\n    \"id\": \"{{commandeId}}\"\n  },\n  \"boisson\": {\n    \"id\": \"{{boissonId}}\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "18 Calculer total commande",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/commandes/{{commandeId}}/total"
+      }
+    },
+    {
+      "name": "19 Supprimer ligne",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/lignes-commandes/{{ligneId}}"
+      }
+    },
+    {
+      "name": "20 Supprimer commande",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/commandes/{{commandeId}}"
+      }
+    },
+    {
+      "name": "21 Supprimer boisson",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/boissons/{{boissonId}}"
+      }
+    },
+    {
+      "name": "22 Supprimer catégorie",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+      }
+    }
+  ]
+}
